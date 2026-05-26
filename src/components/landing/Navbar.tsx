@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Wifi, Zap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -18,9 +18,9 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const fn = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
   }, []);
 
   return (
@@ -29,38 +29,33 @@ export default function Navbar() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={cn(
-          "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl",
-          "transition-all duration-500"
-        )}
+        className="fixed top-4 inset-x-0 z-50 flex justify-center px-4"
       >
         <div
           className={cn(
-            "flex items-center justify-between px-5 py-3 rounded-full",
-            "transition-all duration-500",
+            "w-full max-w-5xl flex items-center justify-between px-5 py-3 rounded-2xl transition-all duration-500",
             scrolled
-              ? "bg-[rgba(5,8,22,0.85)] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
-              : "bg-[rgba(5,8,22,0.5)] backdrop-blur-xl border border-white/5"
+              ? "bg-[rgba(6,7,15,0.8)] backdrop-blur-2xl border border-white/8 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+              : "bg-[rgba(6,7,15,0.4)] backdrop-blur-xl border border-white/5"
           )}
         >
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-xl bg-gold-gradient flex items-center justify-center group-hover:shadow-glow-gold-sm transition-shadow duration-300">
-              <Zap className="w-4 h-4 text-[#050816]" strokeWidth={2.5} />
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7C6FED] to-[#22D3EE] flex items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1L13 7L7 13L1 7L7 1Z" fill="white" fillOpacity="0.9" />
+              </svg>
             </div>
-            <span className="font-display font-bold text-white text-lg tracking-tight">
-              SIC<span className="text-gold-gradient">AKRA</span>
+            <span className="font-bold text-white text-base tracking-tight">
+              SICAKRA
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-0.5">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="px-4 py-2 text-sm text-[#94A3B8] hover:text-white rounded-full hover:bg-white/5 transition-all duration-200 font-medium"
-              >
+              <a key={link.label} href={link.href}
+                className="px-4 py-2 text-sm text-[#6B7280] hover:text-white rounded-xl hover:bg-white/4 transition-all duration-200 font-medium">
                 {link.label}
               </a>
             ))}
@@ -68,72 +63,43 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <button className="btn-ghost px-5 py-2 text-sm font-semibold">
-              Login
-            </button>
-            <a
-              href="#daftar"
-              className="btn-gold px-5 py-2 text-sm font-semibold relative z-10"
-            >
+            <a href="#daftar" className="btn-primary px-5 py-2 text-sm font-semibold relative z-10">
               Mulai Berlangganan
             </a>
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            className="md:hidden w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            <motion.div
-              animate={{ rotate: mobileOpen ? 90 : 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              {mobileOpen ? (
-                <X className="w-5 h-5 text-white" />
-              ) : (
-                <Menu className="w-5 h-5 text-white" />
-              )}
-            </motion.div>
+          {/* Mobile */}
+          <button className="md:hidden w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors"
+            onClick={() => setMobileOpen(!mobileOpen)}>
+            {mobileOpen ? <X className="w-4 h-4 text-white" /> : <Menu className="w-4 h-4 text-white" />}
           </button>
         </div>
       </motion.nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed top-20 left-4 right-4 z-40 rounded-3xl overflow-hidden"
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25 }}
+            className="fixed top-20 left-4 right-4 z-40 rounded-2xl overflow-hidden glass-card border-white/8 p-5"
           >
-            <div className="glass-card border-white/10 p-6 flex flex-col gap-2">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="px-4 py-3 text-[#94A3B8] hover:text-white hover:bg-white/5 rounded-2xl transition-all duration-200 font-medium"
-                  onClick={() => setMobileOpen(false)}
-                >
+            <div className="flex flex-col gap-1 mb-4">
+              {navLinks.map((link) => (
+                <a key={link.label} href={link.href}
+                  className="px-4 py-2.5 text-sm text-[#6B7280] hover:text-white hover:bg-white/4 rounded-xl transition-all"
+                  onClick={() => setMobileOpen(false)}>
                   {link.label}
-                </motion.a>
-              ))}
-              <div className="pt-4 border-t border-white/5 flex flex-col gap-3">
-                <button className="btn-ghost w-full py-3 text-sm font-semibold">
-                  Login
-                </button>
-                <a
-                  href="#daftar"
-                  className="btn-gold w-full py-3 text-sm font-semibold text-center relative z-10"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Mulai Berlangganan
                 </a>
-              </div>
+              ))}
+            </div>
+            <div className="border-t border-white/5 pt-4 flex flex-col gap-2">
+              <button className="btn-ghost w-full py-2.5 text-sm font-semibold">Login</button>
+              <a href="#daftar" className="btn-primary w-full py-2.5 text-sm font-semibold text-center relative z-10"
+                onClick={() => setMobileOpen(false)}>
+                Mulai Berlangganan
+              </a>
             </div>
           </motion.div>
         )}

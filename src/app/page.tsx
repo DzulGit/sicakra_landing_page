@@ -13,11 +13,9 @@ import Footer from "@/components/landing/Footer";
 
 export default function LandingPage() {
   return (
-    <main className="relative overflow-hidden">
-      {/* Global background */}
-      <div className="fixed inset-0 bg-[#050816] -z-10" />
-      <div className="fixed inset-0 bg-grid -z-10 animate-grid-fade" />
-
+    <main className="relative overflow-hidden bg-[#06070F]">
+      <div className="fixed inset-0 bg-[#06070F] -z-10" />
+      <div className="fixed inset-0 bg-grid opacity-100 -z-10" />
       <Navbar />
       <HeroSection />
       <StatsSection />
